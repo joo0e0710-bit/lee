@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-2 기말고사 공부 일정표</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-sans: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      margin: 0;
+      padding: 0;
+      background-color: #f3f4f6;
+      color: #1f2937;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* A4 Sheet Container - Natural expansion so footer is always visible */
+    .a4-sheet {
+      width: 210mm;
+      height: auto;
+      min-height: 297mm;
+      margin: 20px auto 48px auto;
+      padding: 13mm 14mm;
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: visible;
+    }
+
+    @media screen and (max-width: 840px) {
+      .a4-sheet {
+        width: calc(100% - 20px);
+        min-height: auto;
+        margin: 12px auto 32px auto;
+        padding: 16px;
+      }
+    }
+
+    /* ================= KERO THEME ================= */
+    body.theme-kero {
+      background-color: #fef9e7;
+    }
+
+    .theme-kero .a4-sheet {
+      background-color: #fffdf5;
+      border: 2px solid #f59e0b;
+      color: #451a03;
+      background-image:
+        radial-gradient(#fde68a 1px, transparent 1px),
+        radial-gradient(#fde68a 1px, #fffdf5 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    .theme-kero .header-banner {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border: 2px solid #f59e0b;
+      color: #78350f;
+    }
+
+    .theme-kero .main-title {
+      color: #b45309;
+    }
+
+    .theme-kero .section-card {
+      background-color: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid #fbbf24;
+    }
+
+    .theme-kero .day-card {
+      background-color: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid #fcd34d;
+    }
+
+    .theme-kero .day-card[data-type="past"] {
+      background-color: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .theme-kero .day-card[data-type="rest"] {
+      background-color: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    .theme-kero .day-card[data-type="review"] {
+      background-color: #f0fdf4;
+      border-color: #86efac;
+    }
+
+    .theme-kero .day-card[data-type="exam"] {
+      background-color: #fff7ed;
+      border-color: #fb923c;
+    }
+
+    .theme-kero .day-badge-past {
+      background-color: #e2e8f0;
+      color: #334155;
+      border: 1px solid #94a3b8;
+    }
+
+    .theme-kero .day-badge-study {
+      background-color: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
+
+    .theme-kero .day-badge-rest {
+      background-color: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #60a5fa;
+    }
+
+    .theme-kero .day-badge-review {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #4ade80;
+    }
+
+    .theme-kero .day-badge-exam {
+      background-color: #ffedd5;
+      color: #9a3412;
+      border: 1px solid #f97316;
+    }
+
+    .theme-kero .constraint-pill {
+      background-color: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .theme-kero .time-pill {
+      background-color: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .theme-kero .kero-footer-box {
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+      border: 2px dashed #f59e0b;
+      display: block;
+    }
+
+    /* ================= MINIMAL B&W PRINT THEME ================= */
+    body.theme-bw {
+      background-color: #e5e7eb;
+    }
+
+    .theme-bw .a4-sheet {
+      background-color: #ffffff;
+      border: 1.5px solid #000000;
+      color: #000000;
+      border-radius: 0;
+    }
+
+    .theme-bw .header-banner {
+      background: #ffffff;
+      border: 1.5px solid #000000;
+      color: #000000;
+      border-radius: 4px;
+    }
+
+    .theme-bw .main-title {
+      color: #000000;
+    }
+
+    .theme-bw .section-card,
+    .theme-bw .day-card {
+      background-color: #ffffff;
+      border: 1px solid #000000;
+      border-radius: 4px;
+    }
+
+    .theme-bw .day-card[data-type="exam"] {
+      border: 2px solid #000000;
+    }
+
+    .theme-bw .day-badge-past,
+    .theme-bw .day-badge-study,
+    .theme-bw .day-badge-rest,
+    .theme-bw .day-badge-review,
+    .theme-bw .day-badge-exam,
+    .theme-bw .constraint-pill,
+    .theme-bw .time-pill {
+      background-color: #ffffff;
+      color: #000000;
+      border: 1px solid #000000;
+    }
+
+    .theme-bw .day-badge-exam {
+      background-color: #000000;
+      color: #ffffff;
+    }
+
+    .theme-bw .kero-footer-box,
+    .theme-bw .kero-deco {
+      display: none !important;
+    }
+
+    .theme-bw .progress-fill {
+      background-color: #000000 !important;
+    }
+
+    /* Editable highlight on hover */
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 4px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(245, 158, 11, 0.12);
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: rgba(254, 243, 199, 0.65);
+      box-shadow: 0 0 0 2px #f59e0b;
+    }
+
+    .theme-bw [contenteditable="true"]:hover,
+    .theme-bw [contenteditable="true"]:focus {
+      background-color: #f3f4f6;
+      box-shadow: 0 0 0 1.5px #000000;
+    }
+
+    /* Task completed state */
+    .task-done-text {
+      text-decoration: line-through;
+      opacity: 0.55;
+    }
+
+    /* Print optimization */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .a4-sheet {
+        width: 100% !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 4mm !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+
+      .day-card,
+      .section-card,
+      .kero-footer-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="theme-kero">
+
+  <!-- Top Interactive Control Toolbar (Hidden when printing) -->
+  <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-amber-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand & Live Sync Status -->
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-100 border border-amber-400 text-amber-800 font-bold text-sm">케로</span>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm font-bold text-gray-900 leading-tight">2026-2 기말고사 플래너</span>
+            <span id="syncBadge" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
+              <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+              <span id="syncStatusText">클라우드 연결 중...</span>
+            </span>
+          </div>
+          <div id="roomInfoText" class="text-[10.5px] text-gray-500 font-medium">공유 코드: 기본 일정표</div>
+        </div>
+      </div>
+
+      <!-- Theme Switcher & Action Buttons -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <!-- Share Link Copy Button -->
+        <button onclick="copyShareLink()" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold transition flex items-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+          공유 링크 복사
+        </button>
+
+        <!-- Theme Toggle -->
+        <div class="inline-flex rounded-lg bg-gray-100 p-1 border border-gray-200">
+          <button id="btnThemeKero" onclick="setTheme('kero')" class="px-2.5 py-1 rounded-md text-xs font-bold transition bg-amber-400 text-amber-950 shadow-sm">
+            케로 테마
+          </button>
+          <button id="btnThemeBw" onclick="setTheme('bw')" class="px-2.5 py-1 rounded-md text-xs font-bold transition text-gray-600 hover:text-gray-900">
+            미니멀 흑백 인쇄용
+          </button>
+        </div>
+
+        <!-- Add Day Card -->
+        <button onclick="addNewDay()" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-semibold transition">
+          + 날짜 추가
+        </button>
+
+        <!-- JSON Export / Import -->
+        <button onclick="exportJson()" class="px-2.5 py-1.5 rounded-lg bg-gray-50 hover:bg-gray-100 text-gray-700 border border-gray-300 text-xs font-semibold transition">
+          백업 저장
+        </button>
+        <label class="px-2.5 py-1.5 rounded-lg bg-gray-50 hover:bg-gray-100 text-gray-700 border border-gray-300 text-xs font-semibold transition cursor-pointer">
+          불러오기
+          <input type="file" accept=".json" onchange="importJson(event)" class="hidden" />
+        </label>
+
+        <!-- Reset -->
+        <button onclick="openResetModal()" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition">
+          초기화
+        </button>
+
+        <!-- Print / Save PDF -->
+        <button onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          A4 인쇄 / PDF 저장
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Editable A4 Document -->
+  <main class="a4-sheet" id="a4Sheet">
+    <!-- Document Header -->
+    <div class="header-banner rounded-xl p-3.5 mb-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 relative">
+      <!-- Left Kero Wing SVG Accent -->
+      <div class="kero-deco hidden sm:flex items-center justify-center w-12 h-12 rounded-full bg-white/80 border border-amber-400 shrink-0">
+        <svg viewBox="0 0 64 64" class="w-10 h-10">
+          <circle cx="14" cy="20" r="9" fill="#fbbf24" stroke="#92400e" stroke-width="2.5" />
+          <circle cx="50" cy="20" r="9" fill="#fbbf24" stroke="#92400e" stroke-width="2.5" />
+          <circle cx="32" cy="34" r="20" fill="#fcd34d" stroke="#92400e" stroke-width="2.5" />
+          <circle cx="25" cy="31" r="2.2" fill="#451a03" />
+          <circle cx="39" cy="31" r="2.2" fill="#451a03" />
+          <ellipse cx="21" cy="36" rx="3.2" ry="1.8" fill="#f87171" opacity="0.7" />
+          <ellipse cx="43" cy="36" rx="3.2" ry="1.8" fill="#f87171" opacity="0.7" />
+          <path d="M28 38 Q32 42 36 38" fill="none" stroke="#451a03" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <!-- Editable Title & Subtitle -->
+      <div class="text-center flex-1">
+        <h1 id="docTitle" contenteditable="true" onblur="updateMeta('title', this.innerText)" class="main-title text-2xl sm:text-3xl font-black tracking-tight leading-tight">2026-2</h1>
+        <p id="docSubtitle" contenteditable="true" onblur="updateMeta('subtitle', this.innerText)" class="text-xs sm:text-sm font-bold mt-0.5 opacity-90">기말고사 공부 일정표 (12/01 ~ 12/18)</p>
+      </div>
+
+      <!-- Progress Summary Widget -->
+      <div class="section-card rounded-lg px-3 py-2 text-right shrink-0 min-w-[175px]">
+        <div class="text-[10px] font-bold uppercase tracking-wider opacity-75">전체 학습 달성률 · 남은 시간</div>
+        <div class="flex items-baseline justify-end gap-1.5 mt-0.5">
+          <span id="statPercent" class="text-lg font-black">4%</span>
+          <span id="statHours" class="text-[11px] font-semibold opacity-80">(완료 2.0h / 잔여 47.5h)</span>
+        </div>
+        <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden mt-1 border border-black/10">
+          <div id="statProgressBar" class="progress-fill h-full bg-amber-500 transition-all duration-300" style="width: 4%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Grid: Completed Record & Subject Goals -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 mb-3.5">
+      <!-- Completed Progress & Fixed Constraints (5 cols) -->
+      <div class="md:col-span-5 section-card rounded-xl p-2.5 flex flex-col justify-between gap-2">
+        <div>
+          <div class="flex items-center justify-between border-b border-current/15 pb-1 mb-1.5">
+            <h2 class="text-xs font-extrabold">완료 기록 &amp; 이월 반영 기준 (총 49.5h)</h2>
+          </div>
+          <ul class="space-y-1 text-[11px] leading-snug">
+            <li class="flex items-start gap-1.5">
+              <span class="font-bold shrink-0">[완료]</span>
+              <span id="doneNote1" contenteditable="true" onblur="updateMeta('doneNote1', this.innerText)">12/01(화): 경제성장과 경기변동 25 기출 전반부 (2.0h) 완료 → 잔여 47.5h</span>
+            </li>
+            <li class="flex items-start gap-1.5">
+              <span class="font-bold shrink-0">[이월]</span>
+              <span id="doneNote2" contenteditable="true" onblur="updateMeta('doneNote2', this.innerText)">12/01 스페인어 17과(2.0h) 1일 순연 → 12/02(17과), 12/03~06(13~16과) 순차 배치</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="pt-1.5 border-t border-current/15">
+          <div class="text-[10px] font-bold opacity-80 mb-1">주간 수업·알바·일정 회피 기준 (일 최대 4h 이내)</div>
+          <p id="weeklyConstraints" contenteditable="true" onblur="updateMeta('weeklyConstraints', this.innerText)" class="text-[10.5px] leading-relaxed opacity-90">월 09~12, 13~18 | 화 14~17 | 수 10~12, 13~17 | 금 15~16 | 토·일 12~17 알바 (12/03 저녁 약속, 12/05 동아리 회피)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Grid: Completed Record & Subject Goals -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 mb-3.5">
+      <!-- Completed Progress & Fixed Constraints (5 cols) -->
+      <div class="md:col-span-5 section-card rounded-xl p-2.5 flex flex-col justify-between gap-2">
+        <div>
+          <div class="flex items-center justify-between border-b border-current/15 pb-1 mb-1.5">
+            <h2 class="text-xs font-extrabold">완료 기록 &amp; 고정 일정 기준</h2>
+          </div>
+          <ul class="space-y-1 text-[11px] leading-snug">
+            <li class="flex items-start gap-1.5">
+              <span class="font-bold shrink-0">[완료]</span>
+              <span id="doneNote1" contenteditable="true" onblur="updateMeta('doneNote1', this.innerText)">12/01(화): 경제성장과 경기변동 25기출 전반부 (2h) 완료 (스페인어 이월)</span>
+            </li>
+            <li class="flex items-start gap-1.5">
+              <span class="font-bold shrink-0">[완료]</span>
+              <span id="doneNote2" contenteditable="true" onblur="updateMeta('doneNote2', this.innerText)">12/02(수): 경성변 25기출 후반부 (2h) + 스페인어 13과 1/3 (0.7h) 완료</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="pt-1.5 border-t border-current/15">
+          <div class="text-[10px] font-bold opacity-80 mb-1">주간 수업·알바 제외 시간대 (공부 금지)</div>
+          <p id="weeklyConstraints" contenteditable="true" onblur="updateMeta('weeklyConstraints', this.innerText)" class="text-[10.5px] leading-relaxed opacity-90">월 09~12, 13~18 | 화 14~17 | 수 10~12, 13~17 | 금 15~16 | 토·일 12~17 알바 (12/03 저녁 약속, 12/05 동아리)</p>
+        </div>
+      </div>
+
+      <!-- Subject Goals (7 cols) -->
+      <div class="md:col-span-7 section-card rounded-xl p-2.5">
+        <div class="flex items-center justify-between border-b border-current/15 pb-1 mb-1.5">
+          <h2 class="text-xs font-extrabold">과목별 전체 목표 &amp; 시험 일정</h2>
+          <button onclick="addGoal()" class="no-print text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300">
+            + 과목 추가
+          </button>
+        </div>
+        <div id="goalsContainer" class="space-y-1 text-[11px]">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Daily Schedule Grid Header -->
+    <div class="mb-2 flex items-center justify-between">
+      <h2 class="text-xs font-extrabold tracking-tight">일자별 전체 학습 스케줄 (12/01 화 ~ 12/18 금)</h2>
+    </div>
+
+    <!-- 18-Day Schedule Cards -->
+    <div id="daysGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3.5">
+      <!-- Rendered via JS -->
+    </div>
+
+    <!-- Bottom Kero Cheering Banner & 3 Custom Image Slots -->
+    <div class="kero-footer-box rounded-xl p-3 text-center">
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-2" id="keroGallery">
+        <!-- Rendered via JS -->
+      </div>
+      <p id="cheerMessage" contenteditable="true" onblur="updateMeta('cheerMessage', this.innerText)" class="text-xs font-extrabold text-amber-900">할 수 있어! 수업이랑 알바 병행하느라 고생 많아. 케로가 언제나 네 곁에서 응원할게! 아자아자!</p>
+      <div class="no-print mt-2 flex items-center justify-center gap-2">
+        <input type="range" id="keroScaleSlider" min="80" max="150" value="110" oninput="updateKeroScale(this.value)" class="w-28 accent-amber-600 cursor-pointer" aria-label="크기 조절" />
+        <span id="keroScaleLabel" class="text-[11px] font-bold text-amber-800">110%</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Custom Confirmation Modal -->
+  <div id="resetModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-gray-200">
+      <h3 class="text-base font-bold text-gray-900">일정표 초기화</h3>
+      <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">
+        수정한 모든 내용과 체크 상태, 업로드한 케로 이미지를 처음 상태로 되돌리시겠습니까?
+      </p>
+      <div class="mt-4 flex justify-end gap-2">
+        <button onclick="closeResetModal()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 hover:bg-gray-200 text-gray-700">
+          취소
+        </button>
+        <button onclick="confirmReset()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white">
+          네, 초기화합니다
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 transition-opacity duration-300 bg-gray-900 text-white text-xs font-semibold px-3.5 py-2 rounded-lg shadow-lg">
+    저장되었습니다
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Default Cute Kero-inspired SVG Placeholders
+    function createKeroSvgDataUri(variant) {
+      const variants = [
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+          <rect width="120" height="120" rx="16" fill="#dbeafe"/>
+          <path d="M10 85 Q30 70 42 82 M110 85 Q90 70 78 82" stroke="#93c5fd" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <circle cx="28" cy="42" r="18" fill="#f59e0b" stroke="#78350f" stroke-width="3"/>
+          <circle cx="28" cy="42" r="10" fill="#fde68a"/>
+          <circle cx="92" cy="42" r="18" fill="#f59e0b" stroke="#78350f" stroke-width="3"/>
+          <circle cx="92" cy="42" r="10" fill="#fde68a"/>
+          <circle cx="60" cy="64" r="36" fill="#fbbf24" stroke="#78350f" stroke-width="3"/>
+          <circle cx="38" cy="70" r="2.5" fill="#451a03"/>
+          <circle cx="82" cy="70" r="2.5" fill="#451a03"/>
+          <ellipse cx="60" cy="74" rx="18" ry="10" fill="#f87171" opacity="0.65"/>
+          <path d="M84 44 C84 44 90 54 84 58 C78 54 84 44 84 44 Z" fill="#38bdf8"/>
+        </svg>`,
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+          <rect width="120" height="120" rx="16" fill="#fef3c7"/>
+          <circle cx="28" cy="38" r="17" fill="#fcd34d" stroke="#92400e" stroke-width="3"/>
+          <circle cx="28" cy="38" r="9" fill="#fef9c3"/>
+          <circle cx="92" cy="38" r="17" fill="#fcd34d" stroke="#92400e" stroke-width="3"/>
+          <circle cx="92" cy="38" r="9" fill="#fef9c3"/>
+          <circle cx="60" cy="62" r="34" fill="#fde047" stroke="#92400e" stroke-width="3"/>
+          <circle cx="47" cy="56" r="4.5" fill="#451a03"/>
+          <circle cx="45.5" cy="54.5" r="1.6" fill="#ffffff"/>
+          <circle cx="73" cy="56" r="4.5" fill="#451a03"/>
+          <circle cx="71.5" cy="54.5" r="1.6" fill="#ffffff"/>
+          <ellipse cx="39" cy="64" rx="5" ry="2.8" fill="#fb7185" opacity="0.7"/>
+          <ellipse cx="81" cy="64" rx="5" ry="2.8" fill="#fb7185" opacity="0.7"/>
+          <path d="M52 67 Q60 80 68 67 Z" fill="#fda4af" stroke="#92400e" stroke-width="2"/>
+          <path d="M18 18 L21 24 L27 27 L21 30 L18 36 L15 30 L9 27 L15 24 Z" fill="#f59e0b"/>
+          <path d="M100 76 L102 81 L107 83 L102 85 L100 90 L98 85 L93 83 L98 81 Z" fill="#f59e0b"/>
+        </svg>`,
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+          <rect width="120" height="120" rx="16" fill="#ffedd5"/>
+          <circle cx="28" cy="38" r="17" fill="#f59e0b" stroke="#78350f" stroke-width="3"/>
+          <circle cx="28" cy="38" r="9" fill="#fde68a"/>
+          <circle cx="92" cy="38" r="17" fill="#f59e0b" stroke="#78350f" stroke-width="3"/>
+          <circle cx="92" cy="38" r="9" fill="#fde68a"/>
+          <circle cx="60" cy="63" r="35" fill="#fbbf24" stroke="#78350f" stroke-width="3"/>
+          <path d="M41 58 Q46 52 51 58" fill="none" stroke="#451a03" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M69 58 Q74 52 79 58" fill="none" stroke="#451a03" stroke-width="2.8" stroke-linecap="round"/>
+          <polygon points="60,63 57,66 63,66" fill="#451a03"/>
+          <path d="M53 70 Q56.5 74 60 70 Q63.5 74 67 70" fill="none" stroke="#451a03" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`
+      ];
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(variants[variant] || variants[0]);
+    }
+
+    const DEFAULT_STATE = {
+      theme: 'kero',
+      keroScale: 110,
+      keroImages: [
+        createKeroSvgDataUri(0),
+        createKeroSvgDataUri(1),
+        createKeroSvgDataUri(2)
+      ],
+      meta: {
+        title: '2026-2',
+        subtitle: '기말고사 공부 일정표 (12/01 ~ 12/18)',
+        doneNote1: '12/01(화): 경제성장과 경기변동 25 기출 전반부 (2.0h) 완료 (스페인어 17과 이월)',
+        doneNote2: '12/02(수): 경성변 25 기출 후반부 (2.0h) + 스페인어 13과 1/3 (0.7h) 완수 → 총 4.7h 완료',
+        weeklyConstraints: '월 09~12, 13~18 | 화 14~17 | 수 10~12, 13~17 | 금 15~16 | 토·일 12~17 알바 (12/03 저녁 약속, 12/05 동아리 회피)',
+        cheerMessage: '할 수 있어! 수업이랑 알바 병행하느라 고생 많아. 케로가 언제나 네 곁에서 응원할게! 아자아자!'
+      },
+      goals: [
+        { id: 'g1', subject: '인공지능의 이해', examDate: '12/14(월)', detail: '1~12주차 핵심 개념 + 전체 복습 및 기출 점검', hours: 10.0, done: false },
+        { id: 'g2', subject: '스페인어', examDate: '12/15(화)', detail: '13과(1/3 완료·2/3)~17과 + 문법·예문 회독 및 총복습', hours: 12.2, done: false },
+        { id: 'g3', subject: '경제성장과 경기변동', examDate: '12/16(수)', detail: '25(완료)·24·23 기출 + 오답 및 핵심 모형 요약 복습', hours: 15.0, done: false },
+        { id: 'g4', subject: '미시경제학2', examDate: '12/17(목)', detail: '6~8과 + 9과(12/13 주말 복습일) + 6~9과 총복습', hours: 11.0, done: false },
+        { id: 'g5', subject: '인문사회기초수학', examDate: '12/18(금)', detail: '1~5단원 + 기출 및 오답 최종 점검', hours: 9.0, done: false }
+      ],
+      days: [
+        {
+          id: 'd_1201',
+          date: '12/01 (화)',
+          type: 'past',
+          badge: '완료',
+          timeSlots: '오전 진행 (12/01 실적 반영)',
+          constraint: '14:00~17:00 수업',
+          tasks: [
+            { id: 't01_1', text: '경제성장과 경기변동 · 25 기출 전반부 완료 (2.0h)', hours: 2.0, done: true },
+            { id: 't01_2', text: '스페인어 · 17과 이월 (컨디션 조절 및 휴식) (0h)', hours: 0, done: false }
+          ]
+        },
+        {
+          id: 'd_1202',
+          date: '12/02 (수)',
+          type: 'past',
+          badge: '완료',
+          timeSlots: '17:30~21:30 (25 기출 1회독 완료)',
+          constraint: '10:00~12:00 / 13:00~17:00 수업 회피',
+          tasks: [
+            { id: 't02_1', text: '경제성장과 경기변동 · 25 기출 후반부 완료 (2.0h)', hours: 2.0, done: true },
+            { id: 't02_2', text: '스페인어 · 13과 1/3 완수 (0.7h)', hours: 0.7, done: true }
+          ]
+        },
+        {
+          id: 'd_1203',
+          date: '12/03 (목)',
+          type: 'study',
+          badge: '일반',
+          timeSlots: '10:00~12:00 / 14:00~16:00',
+          constraint: '저녁 친구 약속 회피',
+          tasks: [
+            { id: 't03_1', text: '경제성장과 경기변동 · 24 기출 전반부 (2.0h)', hours: 2.0, done: false },
+            { id: 't03_2', text: '스페인어 · 13과 나머지 2/3 및 14과 전반 (2.0h)', hours: 2.0, done: false }
+          ]
+        },
+        {
+          id: 'd_1204',
+          date: '12/04 (금)',
+          type: 'study',
+          badge: '일반',
+          timeSlots: '10:00~12:00 / 16:30~18:30',
+          constraint: '15:00~16:00 수업 회피',
+          tasks: [
+            { id: 't04_1', text: '경제성장과 경기변동 · 24 기출 후반부 (2.0h)', hours: 2.0, done: false },
+            { id: 't04_2', text: '스페인어 · 14과 마무리 및 15과 (2.0h)', hours: 2.0, done: false }
+          ]
+        },
+        {
+          id: 'd_1205',
+          date: '12/05 (토)',
+          type: 'study',
+          badge: '일반',
+          timeSlots: '09:00~10:30 (오전/틈새 시간)',
+          constraint: '알바 12~17시 & 동아리 활동',
+          tasks: [
+            { id: 't05_1', text: '스페인어 · 16과 핵심 정리 (1.5h)', hours: 1.5, done: false },
+            { id: 't05_2', text: '휴식 및 재충전 · 알바·동아리 일정 병행으로 무리 금지 (0h)', hours: 0, done: false }
+          ]
+        },
+        {
+          id: 'd_1206',
+          date: '12/06 (일)',
+          type: 'study',
+          badge: '일반',
+          timeSlots: '09:00~11:00 / 18:00~20:00',
+          constraint: '12:00~17:00 알바 회피',
+          tasks: [
+            { id: 't06_1', text: '스페인어 · 17과 완강 및 복습 (2.0h)', hours: 2.0, done: false },
+            { id: 't06_2', text: '경제성장과 경기변동 · 23 기출 전반부 (2.0h)', hours: 2.0, done: false }
+          ]
+        },
+        {
+          id: 'd_1207',
+          date: '12/07 (월)',
+          type: 'study',
+          badge: '일반',
+          timeSlots: '18:30~22:30',
+          constraint: '월요일 수업(09~12, 13~18) 회피',
+          tasks: [
+            { id: 't07_1', text: '경제성장과 경기변동 · 23 기출 후반부 (2.0h)', hours: 2.0, done: false },
+            { id: 't07_2', text: '미시경제학2 · 6과 개념 및 연습문제 (2.0h)', hours: 2.0, done: false }
+          ]
+        },
+        {
+          id: 'd_1208',
+          date: '12/08 (화)',
+          type: 'study',
+          badge: '일반',
+          timeSlots: '10:00~12:00 / 18:00~20:00',
+          constraint: '14:00~17:00 수업 회피',
+          tasks: [
+            { id: 't08_1', text: '미시경제학2 · 7과 개념 및 연습문제 (2.0h)', hours: 2.0, done: false },
+            { id: 't08_2', text: '인문사회기초수학 · 1~2단원 기본 문제 풀이 (2.0h)', hours: 2.0, done: false }
+          ]
+        },
+        {
+          id: 'd_1209',
+          date: '12/09 (수)',
+          type: 'study',
+          badge: '일반',
+          timeSlots: '17:30~21:30',
+          constraint: '수요일 수업(10~12, 13~17) 회피',
+          tasks: [
+            { id: 't09_1', text: '미시경제학2 · 8과 개념 및 연습문제 (2.0h)', hours: 2.0, done: false },
+            { id: 't09_2', text: '인문사회기초수학 · 3~4단원 문제 풀이 (2.0h)', hours: 2.0, done: false }
+          ]
+        },
+        {
+          id: 'd_1210',
+          date: '12/10 (목)',
+          type: 'study',
+          badge: '일반',
+          timeSlots: '10:00~12:00 / 14:00~16:00',
+          constraint: '전 범위 1회독 & 암기·이해 정리',
+          tasks: [
+            { id: 't10_1', text: '인문사회기초수학 · 5단원 마무리 및 오답 체크 (2.0h)', hours: 2.0, done: false },
+            { id: 't10_2', text: '인공지능의 이해 · 1~4주차 강의안 및 핵심 요약 (2.0h)', hours: 2.0, done: false }
+          ]
+        },
+        {
+          id: 'd_1211',
+          date: '12/11 (금)',
+          type: 'study',
+          badge: '일반',
+          timeSlots: '10:00~12:00 / 16:30~18:30',
+          constraint: '15:00~16:00 수업 회피',
+          tasks: [
+            { id: 't11_1', text: '인공지능의 이해 · 5~8주차 핵심 개념 정리 (2.0h)', hours: 2.0, done: false },
+            { id: 't11_2', text: '경제성장과 경기변동 · 23~25 기출 오답 및 약점 보완 (2.0h)', hours: 2.0, done: false }
+          ]
+        },
+        {
+          id: 'd_1212',
+          date: '12/12 (토)',
+          type: 'study',
+          badge: '일반',
+          timeSlots: '09:30~11:30 / 18:00~19:30',
+          constraint: '12:00~17:00 알바 회피',
+          tasks: [
+            { id: 't12_1', text: '인공지능의 이해 · 9~12주차 핵심 개념 마무리 (2.0h)', hours: 2.0, done: false },
+            { id: 't12_2', text: '스페인어 · 13~17과 문법·예문 1차 회독 (1.5h)', hours: 1.5, done: false }
+          ]
+        },
+        {
+          id: 'd_1213',
+          date: '12/13 (일)',
+          type: 'review',
+          badge: '복습',
+          timeSlots: '09:30~11:30 / 18:00~20:00',
+          constraint: '12:00~17:00 알바 회피 · 주말 복습일',
+          tasks: [
+            { id: 't13_1', text: '미시경제학2 · 9과 개념 및 연습문제 완강 (2.0h)', hours: 2.0, done: false },
+            { id: 't13_2', text: '인공지능의 이해 · 전체 복습 및 기출 점검 (2.0h)', hours: 2.0, done: false }
+          ]
+        },
+        {
+          id: 'd_1214',
+          date: '12/14 (월)',
+          type: 'exam',
+          badge: '시험',
+          timeSlots: '시험 시작 / 저녁 복습',
+          constraint: '인공지능의 이해 시험일',
+          tasks: [
+            { id: 't14_1', text: '인공지능의 이해 · 기말고사 응시 (0h)', hours: 0, done: false },
+            { id: 't14_2', text: '스페인어 · 13~17과 총복습 및 예상문제 (2.5h)', hours: 2.5, done: false }
+          ]
+        },
+        {
+          id: 'd_1215',
+          date: '12/15 (화)',
+          type: 'exam',
+          badge: '시험',
+          timeSlots: '시험 응시 / 저녁 복습',
+          constraint: '스페인어 시험일',
+          tasks: [
+            { id: 't15_1', text: '스페인어 · 기말고사 응시 (0h)', hours: 0, done: false },
+            { id: 't15_2', text: '경제성장과 경기변동 · 기출 오답 및 핵심 모형 요약 복습 (3.0h)', hours: 3.0, done: false }
+          ]
+        },
+        {
+          id: 'd_1216',
+          date: '12/16 (수)',
+          type: 'exam',
+          badge: '시험',
+          timeSlots: '시험 응시 / 저녁 복습',
+          constraint: '경제성장과 경기변동 시험일',
+          tasks: [
+            { id: 't16_1', text: '경제성장과 경기변동 · 기말고사 응시 (0h)', hours: 0, done: false },
+            { id: 't16_2', text: '미시경제학2 · 6~9과 총복습 및 핵심 문제 풀이 (3.0h)', hours: 3.0, done: false }
+          ]
+        },
+        {
+          id: 'd_1217',
+          date: '12/17 (목)',
+          type: 'exam',
+          badge: '시험',
+          timeSlots: '시험 응시 / 저녁 복습',
+          constraint: '미시경제학2 시험일',
+          tasks: [
+            { id: 't17_1', text: '미시경제학2 · 기말고사 응시 (0h)', hours: 0, done: false },
+            { id: 't17_2', text: '인문사회기초수학 · 기출 및 오답 최종 점검 (3.0h)', hours: 3.0, done: false }
+          ]
+        },
+        {
+          id: 'd_1218',
+          date: '12/18 (금)',
+          type: 'exam',
+          badge: '시험',
+          timeSlots: '종강 · 마지막 시험 응시',
+          constraint: '2026-2학기 기말고사 완주!',
+          tasks: [
+            { id: 't18_1', text: '인문사회기초수학 · 기말고사 응시 (0h)', hours: 0, done: false },
+            { id: 't18_2', text: '종강 축하 및 휴식 · 2026-2학기 기말고사 완주! (0h)', hours: 0, done: false }
+          ]
+        }
+      ]
+    };
+
+    let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let scheduleDocRef = null;
+    let isRemoteUpdating = false;
+    let saveDebounceTimer = null;
+
+    // Determine Room ID from URL query (?room=...) or default shared room
+    const urlParams = new URLSearchParams(window.location.search);
+    let roomId = urlParams.get('room');
+    if (!roomId) {
+      roomId = 'shared_2026_2_kero_v3';
+      try {
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set('room', roomId);
+        window.history.replaceState({}, '', nextUrl.toString());
+      } catch (e) {}
+    }
+    document.getElementById('roomInfoText').textContent = `공유 방 ID: ${roomId}`;
+
+    // Initialize Firebase Cloud Sync
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          setSyncIndicator('offline', '오프라인 모드');
+          return;
+        }
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          if (!user) return;
+          currentUser = user;
+
+          // Rule 1: Public shared path so anyone with the link sees live updates
+          scheduleDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'schedules', roomId);
+
+          onSnapshot(
+            scheduleDocRef,
+            (snapshot) => {
+              if (snapshot.exists()) {
+                const remoteData = snapshot.data();
+                if (remoteData && remoteData.payload) {
+                  isRemoteUpdating = true;
+                  try {
+                    const parsed = JSON.parse(remoteData.payload);
+                    state = {
+                      ...DEFAULT_STATE,
+                      ...parsed,
+                      meta: { ...DEFAULT_STATE.meta, ...(parsed.meta || {}) }
+                    };
+                    renderAll();
+                    setSyncIndicator('connected', '실시간 동기화 중');
+                  } catch (parseErr) {
+                    console.error('Payload parse error:', parseErr);
+                  } finally {
+                    isRemoteUpdating = false;
+                  }
+                }
+              } else {
+                // Seed initial schedule document if first time opening this link
+                pushStateToCloud(false);
+              }
+            },
+            (error) => {
+              console.error('Firestore onSnapshot error:', error);
+              setSyncIndicator('error', '동기화 오류');
+            }
+          );
+        });
+      } catch (err) {
+        console.error('Firebase init failed:', err);
+        setSyncIndicator('error', '연결 실패');
+      }
+    }
+
+    function setSyncIndicator(status, text) {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncStatusText');
+      const badge = document.getElementById('syncBadge');
+      if (!dot || !label || !badge) return;
+
+      label.textContent = text;
+      if (status === 'connected') {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
+        badge.className = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-300';
+      } else if (status === 'saving') {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping';
+        badge.className = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300';
+      } else {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500';
+        badge.className = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-800 border border-rose-300';
+      }
+    }
+
+    async function pushStateToCloud(showToastMsg = false) {
+      if (isRemoteUpdating) return;
+      if (!currentUser || !scheduleDocRef) {
+        if (showToastMsg) showToast('변경사항이 반영되었습니다');
+        return;
+      }
+
+      setSyncIndicator('saving', '클라우드 저장 중...');
+      try {
+        const serialized = JSON.stringify(state);
+        await setDoc(scheduleDocRef, {
+          payload: serialized,
+          updatedAt: Date.now(),
+          updatedBy: currentUser.uid
+        });
+        setSyncIndicator('connected', '실시간 동기화 중');
+        if (showToastMsg) showToast('클라우드에 실시간 저장되었습니다');
+      } catch (e) {
+        console.error('Firestore save error:', e);
+        setSyncIndicator('error', '저장 실패 (용량 확인)');
+        showToast('저장 중 오류가 발생했습니다. 이미지 크기를 줄여보세요.');
+      }
+    }
+
+    function saveState(showToastMsg = false) {
+      clearTimeout(saveDebounceTimer);
+      saveDebounceTimer = setTimeout(() => {
+        pushStateToCloud(showToastMsg);
+      }, 250);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 2300);
+    }
+
+    // Copy shareable link using execCommand fallback for iFrames
+    window.copyShareLink = function() {
+      const shareUrl = window.location.href;
+      const tempInput = document.createElement('input');
+      tempInput.value = shareUrl;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      tempInput.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('공유 링크가 복사되었습니다! 링크를 전달하면 함께 볼 수 있어요.');
+      } catch (err) {
+        showToast('주소창의 URL을 복사해 공유해 주세요.');
+      }
+      document.body.removeChild(tempInput);
+    };
+
+    window.setTheme = function(theme) {
+      state.theme = theme;
+      applyThemeClass(theme);
+      saveState();
+    };
+
+    function applyThemeClass(theme) {
+      document.body.className = theme === 'bw' ? 'theme-bw' : 'theme-kero';
+      const btnKero = document.getElementById('btnThemeKero');
+      const btnBw = document.getElementById('btnThemeBw');
+      if (theme === 'kero') {
+        btnKero.className = 'px-2.5 py-1 rounded-md text-xs font-bold transition bg-amber-400 text-amber-950 shadow-sm';
+        btnBw.className = 'px-2.5 py-1 rounded-md text-xs font-bold transition text-gray-600 hover:text-gray-900';
+      } else {
+        btnBw.className = 'px-2.5 py-1 rounded-md text-xs font-bold transition bg-gray-900 text-white shadow-sm';
+        btnKero.className = 'px-2.5 py-1 rounded-md text-xs font-bold transition text-gray-600 hover:text-gray-900';
+      }
+    }
+
+    window.updateMeta = function(key, value) {
+      state.meta[key] = value.trim();
+      saveState();
+    };
+
+    function updateProgressStats() {
+      let totalScheduled = 0;
+      let completedHours = 0;
+
+      state.days.forEach(day => {
+        day.tasks.forEach(task => {
+          const h = parseFloat(task.hours) || 0;
+          totalScheduled += h;
+          if (task.done) {
+            completedHours += h;
+          }
+        });
+      });
+
+      const remainingHours = Math.max(0, totalScheduled - completedHours);
+      const pct = totalScheduled > 0 ? Math.round((completedHours / totalScheduled) * 100) : 0;
+      document.getElementById('statPercent').textContent = `${pct}%`;
+      document.getElementById('statHours').textContent = `(완료 ${completedHours.toFixed(1)}h / 잔여 ${remainingHours.toFixed(1)}h)`;
+      document.getElementById('statProgressBar').style.width = `${Math.min(100, pct)}%`;
+    }
+
+    function renderGoals() {
+      const container = document.getElementById('goalsContainer');
+      container.innerHTML = '';
+
+      state.goals.forEach((goal, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-1.5 py-0.5 border-b border-current/10 last:border-none group';
+
+        row.innerHTML = `
+          <div class="flex items-center gap-1.5 flex-1 min-w-0">
+            <input type="checkbox" ${goal.done ? 'checked' : ''} onchange="toggleGoal(${idx})" class="w-3.5 h-3.5 accent-amber-600 rounded cursor-pointer shrink-0" />
+            <span contenteditable="true" onblur="editGoal(${idx}, 'subject', this.innerText)" class="font-bold shrink-0 ${goal.done ? 'task-done-text' : ''}">${escapeHtml(goal.subject)}</span>
+            <span class="opacity-50 shrink-0">·</span>
+            <span contenteditable="true" onblur="editGoal(${idx}, 'detail', this.innerText)" class="truncate opacity-90 ${goal.done ? 'task-done-text' : ''}">${escapeHtml(goal.detail)}</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span contenteditable="true" onblur="editGoal(${idx}, 'examDate', this.innerText)" class="text-[10px] font-semibold px-1.5 py-0.2 rounded time-pill">${escapeHtml(goal.examDate)}</span>
+            <span class="text-[10.5px] font-extrabold">[<span contenteditable="true" onblur="editGoalHours(${idx}, this.innerText)">${goal.hours}</span>h]</span>
+            <button onclick="deleteGoal(${idx})" class="no-print opacity-0 group-hover:opacity-100 text-rose-600 hover:text-rose-800 text-xs font-bold px-1" title="과목 삭제">×</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    window.toggleGoal = function(idx) {
+      state.goals[idx].done = !state.goals[idx].done;
+      renderGoals();
+      saveState();
+    };
+
+    window.editGoal = function(idx, field, val) {
+      state.goals[idx][field] = val.trim();
+      saveState();
+    };
+
+    window.editGoalHours = function(idx, val) {
+      const num = parseFloat(val.replace(/[^\d.]/g, ''));
+      if (!isNaN(num)) {
+        state.goals[idx].hours = num;
+        saveState();
+      }
+      renderGoals();
+    };
+
+    window.addGoal = function() {
+      state.goals.push({
+        id: 'g_' + Date.now(),
+        subject: '새 과목',
+        examDate: '12/18(금)',
+        detail: '범위 입력',
+        hours: 2,
+        done: false
+      });
+      renderGoals();
+      saveState(true);
+    };
+
+    window.deleteGoal = function(idx) {
+      state.goals.splice(idx, 1);
+      renderGoals();
+      saveState();
+    };
+
+    function renderDays() {
+      const grid = document.getElementById('daysGrid');
+      grid.innerHTML = '';
+
+      state.days.forEach((day, dIdx) => {
+        const totalDayHours = day.tasks.reduce((sum, t) => sum + (parseFloat(t.hours) || 0), 0);
+        const badgeClass =
+          day.type === 'past' ? 'day-badge-past' :
+          day.type === 'rest' ? 'day-badge-rest' :
+          day.type === 'review' ? 'day-badge-review' :
+          day.type === 'exam' ? 'day-badge-exam' : 'day-badge-study';
+
+        const card = document.createElement('div');
+        card.className = 'day-card rounded-xl p-2.5 flex flex-col justify-between group transition';
+        card.setAttribute('data-type', day.type);
+
+        const tasksHtml = day.tasks.map((task, tIdx) => `
+          <div class="flex items-start justify-between gap-1.5 py-0.5 group/task">
+            <label class="flex items-start gap-1.5 flex-1 cursor-pointer">
+              <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleTask(${dIdx}, ${tIdx})" class="mt-0.5 w-3.5 h-3.5 accent-amber-600 rounded cursor-pointer shrink-0" />
+              <span contenteditable="true" onclick="event.preventDefault()" onblur="editTaskText(${dIdx}, ${tIdx}, this.innerText)" class="text-[11px] leading-snug ${task.done ? 'task-done-text' : ''}">${escapeHtml(task.text)}</span>
+            </label>
+            <div class="no-print flex items-center gap-1 opacity-0 group-hover/task:opacity-100 transition shrink-0">
+              <input type="number" step="0.5" min="0" value="${task.hours}" onchange="editTaskHours(${dIdx}, ${tIdx}, this.value)" class="w-11 text-[10px] px-1 py-0.2 border border-gray-300 rounded text-right bg-white" />
+              <button onclick="deleteTask(${dIdx}, ${tIdx})" class="text-rose-500 hover:text-rose-700 text-xs font-bold px-0.5">×</button>
+            </div>
+          </div>
+        `).join('');
+
+        card.innerHTML = `
+          <div>
+            <!-- Top row: Date, Badge, Total Hours & Quick Type Switcher -->
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <div class="flex items-center gap-1.5">
+                <span contenteditable="true" onblur="editDay(${dIdx}, 'date', this.innerText)" class="text-xs font-black tracking-tight">${escapeHtml(day.date)}</span>
+                <span contenteditable="true" onblur="editDay(${dIdx}, 'badge', this.innerText)" class="text-[10px] font-bold px-1.5 py-0.2 rounded-full ${badgeClass}">${escapeHtml(day.badge)}</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <span class="text-[11px] font-extrabold opacity-85">[${totalDayHours > 0 ? totalDayHours.toFixed(1).replace(/\.0$/, '') + 'h' : day.badge}]</span>
+                <select onchange="changeDayType(${dIdx}, this.value)" class="no-print opacity-0 group-hover:opacity-100 text-[10px] border border-gray-300 rounded px-1 py-0.2 bg-white cursor-pointer">
+                  <option value="past" ${day.type === 'past' ? 'selected' : ''}>완료</option>
+                  <option value="study" ${day.type === 'study' ? 'selected' : ''}>일반</option>
+                  <option value="rest" ${day.type === 'rest' ? 'selected' : ''}>휴식</option>
+                  <option value="review" ${day.type === 'review' ? 'selected' : ''}>복습</option>
+                  <option value="exam" ${day.type === 'exam' ? 'selected' : ''}>시험</option>
+                </select>
+                <button onclick="deleteDay(${dIdx})" class="no-print opacity-0 group-hover:opacity-100 text-rose-500 hover:text-rose-700 text-xs font-bold px-1">×</button>
+              </div>
+            </div>
+
+            <!-- Time Slots & Constraint Pill -->
+            <div class="flex flex-wrap items-center gap-1 mb-1.5">
+              <span contenteditable="true" onblur="editDay(${dIdx}, 'timeSlots', this.innerText)" class="time-pill text-[10px] font-semibold px-1.5 py-0.5 rounded">${escapeHtml(day.timeSlots)}</span>
+              ${day.constraint ? `<span contenteditable="true" onblur="editDay(${dIdx}, 'constraint', this.innerText)" class="constraint-pill text-[10px] font-semibold px-1.5 py-0.5 rounded">${escapeHtml(day.constraint)}</span>` : ''}
+            </div>
+
+            <!-- Task List -->
+            <div class="space-y-0.5">
+              ${tasksHtml}
+            </div>
+          </div>
+
+          <!-- Add Task Mini Button -->
+          <div class="no-print mt-1.5 pt-1 border-t border-current/10 flex justify-end opacity-0 group-hover:opacity-100 transition">
+            <button onclick="addTask(${dIdx})" class="text-[10px] font-bold text-amber-800 hover:text-amber-950 px-1.5 py-0.5 rounded hover:bg-amber-100/70">
+              + 할 일 추가
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      updateProgressStats();
+    }
+
+    window.editDay = function(dIdx, field, value) {
+      state.days[dIdx][field] = value.trim();
+      saveState();
+    };
+
+    window.changeDayType = function(dIdx, newType) {
+      state.days[dIdx].type = newType;
+      const badgeMap = { past: '완료', study: '일반', rest: '휴식', review: '복습', exam: '시험' };
+      state.days[dIdx].badge = badgeMap[newType] || '일반';
+      renderDays();
+      saveState();
+    };
+
+    window.toggleTask = function(dIdx, tIdx) {
+      state.days[dIdx].tasks[tIdx].done = !state.days[dIdx].tasks[tIdx].done;
+      renderDays();
+      saveState();
+    };
+
+    window.editTaskText = function(dIdx, tIdx, value) {
+      state.days[dIdx].tasks[tIdx].text = value.trim();
+      const match = value.match(/\((\d+(?:\.\d+)?)\s*h\)/i);
+      if (match) {
+        state.days[dIdx].tasks[tIdx].hours = parseFloat(match[1]);
+      }
+      renderDays();
+      saveState();
+    };
+
+    window.editTaskHours = function(dIdx, tIdx, val) {
+      const h = parseFloat(val);
+      state.days[dIdx].tasks[tIdx].hours = isNaN(h) ? 0 : h;
+      renderDays();
+      saveState();
+    };
+
+    window.addTask = function(dIdx) {
+      state.days[dIdx].tasks.push({
+        id: 't_' + Date.now(),
+        text: '새 학습 항목 (1.5h)',
+        hours: 1.5,
+        done: false
+      });
+      renderDays();
+      saveState();
+    };
+
+    window.deleteTask = function(dIdx, tIdx) {
+      state.days[dIdx].tasks.splice(tIdx, 1);
+      renderDays();
+      saveState();
+    };
+
+    window.addNewDay = function() {
+      state.days.push({
+        id: 'd_' + Date.now(),
+        date: '12/19 (토)',
+        type: 'study',
+        badge: '일반',
+        timeSlots: '18:00~20:00',
+        constraint: '일정 메모',
+        tasks: [
+          { id: 't_' + Date.now(), text: '보충 학습 (2h)', hours: 2.0, done: false }
+        ]
+      });
+      renderDays();
+      saveState(true);
+    };
+
+    window.deleteDay = function(dIdx) {
+      state.days.splice(dIdx, 1);
+      renderDays();
+      saveState();
+    };
+
+    // Kero Gallery & Custom Image Upload (Compressed for smooth Firestore sync)
+    function renderKeroGallery() {
+      const gallery = document.getElementById('keroGallery');
+      gallery.innerHTML = '';
+
+      const baseSize = 84;
+      const scaledSize = Math.round(baseSize * (state.keroScale / 100));
+
+      state.keroImages.forEach((src, idx) => {
+        const wrapper = document.createElement('label');
+        wrapper.className = 'relative cursor-pointer group block rounded-xl overflow-hidden border-2 border-amber-400 bg-white shadow-sm transition-transform hover:scale-105';
+        wrapper.style.width = `${scaledSize}px`;
+        wrapper.style.height = `${scaledSize}px`;
+
+        wrapper.innerHTML = `
+          <img src="${src}" alt="케로 이미지 ${idx + 1}" class="w-full h-full object-cover" />
+          <div class="no-print absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-[10px] font-bold text-center px-1">
+            변경
+          </div>
+          <input type="file" accept="image/*" onchange="handleKeroUpload(event, ${idx})" class="hidden" />
+        `;
+        gallery.appendChild(wrapper);
+      });
+
+      const slider = document.getElementById('keroScaleSlider');
+      const label = document.getElementById('keroScaleLabel');
+      if (slider) slider.value = state.keroScale;
+      if (label) label.textContent = `${state.keroScale}%`;
+    }
+
+    window.handleKeroUpload = function(event, idx) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxDim = 240; // Optimal size so 3 photos fit well within Firestore 1MB limit
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          state.keroImages[idx] = canvas.toDataURL('image/jpeg', 0.78);
+          renderKeroGallery();
+          saveState(true);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.updateKeroScale = function(val) {
+      state.keroScale = parseInt(val, 10) || 110;
+      renderKeroGallery();
+      saveState();
+    };
+
+    // Export & Import JSON
+    window.exportJson = function() {
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${state.meta.title || '2026-2'}_공부일정표_백업.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('일정표 백업 파일이 다운로드되었습니다');
+    };
+
+    window.importJson = function(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && imported.days && imported.meta) {
+            state = imported;
+            renderAll();
+            saveState(true);
+          } else {
+            showToast('올바른 일정표 백업 파일이 아닙니다');
+          }
+        } catch (err) {
+          showToast('파일을 읽는 중 오류가 발생했습니다');
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    // Reset Modal Controls
+    window.openResetModal = function() {
+      const modal = document.getElementById('resetModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeResetModal = function() {
+      const modal = document.getElementById('resetModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.confirmReset = function() {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      renderAll();
+      saveState(true);
+      closeResetModal();
+    };
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAll() {
+      document.getElementById('docTitle').textContent = state.meta.title;
+      document.getElementById('docSubtitle').textContent = state.meta.subtitle;
+      document.getElementById('doneNote1').textContent = state.meta.doneNote1;
+      document.getElementById('doneNote2').textContent = state.meta.doneNote2;
+      document.getElementById('weeklyConstraints').textContent = state.meta.weeklyConstraints;
+      document.getElementById('cheerMessage').textContent = state.meta.cheerMessage;
+
+      applyThemeClass(state.theme || 'kero');
+      renderGoals();
+      renderDays();
+      renderKeroGallery();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      initFirebase();
+    });
+  </script>
+</body>
+</html>
