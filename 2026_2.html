@@ -371,41 +371,14 @@
       </div>
 
       <!-- Progress Summary Widget -->
-      <div class="section-card rounded-lg px-3 py-2 text-right shrink-0 min-w-[175px]">
-        <div class="text-[10px] font-bold uppercase tracking-wider opacity-75">전체 학습 달성률 · 남은 시간</div>
+      <div class="section-card rounded-lg px-3 py-2 text-right shrink-0 min-w-[155px]">
+        <div class="text-[10px] font-bold uppercase tracking-wider opacity-75">전체 학습 달성률</div>
         <div class="flex items-baseline justify-end gap-1.5 mt-0.5">
-          <span id="statPercent" class="text-lg font-black">4%</span>
-          <span id="statHours" class="text-[11px] font-semibold opacity-80">(완료 2.0h / 잔여 47.5h)</span>
+          <span id="statPercent" class="text-lg font-black">0%</span>
+          <span id="statHours" class="text-[11px] font-semibold opacity-80">(0.0h / 0.0h)</span>
         </div>
         <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden mt-1 border border-black/10">
-          <div id="statProgressBar" class="progress-fill h-full bg-amber-500 transition-all duration-300" style="width: 4%;"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Top Grid: Completed Record & Subject Goals -->
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 mb-3.5">
-      <!-- Completed Progress & Fixed Constraints (5 cols) -->
-      <div class="md:col-span-5 section-card rounded-xl p-2.5 flex flex-col justify-between gap-2">
-        <div>
-          <div class="flex items-center justify-between border-b border-current/15 pb-1 mb-1.5">
-            <h2 class="text-xs font-extrabold">완료 기록 &amp; 이월 반영 기준 (총 49.5h)</h2>
-          </div>
-          <ul class="space-y-1 text-[11px] leading-snug">
-            <li class="flex items-start gap-1.5">
-              <span class="font-bold shrink-0">[완료]</span>
-              <span id="doneNote1" contenteditable="true" onblur="updateMeta('doneNote1', this.innerText)">12/01(화): 경제성장과 경기변동 25 기출 전반부 (2.0h) 완료 → 잔여 47.5h</span>
-            </li>
-            <li class="flex items-start gap-1.5">
-              <span class="font-bold shrink-0">[이월]</span>
-              <span id="doneNote2" contenteditable="true" onblur="updateMeta('doneNote2', this.innerText)">12/01 스페인어 17과(2.0h) 1일 순연 → 12/02(17과), 12/03~06(13~16과) 순차 배치</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="pt-1.5 border-t border-current/15">
-          <div class="text-[10px] font-bold opacity-80 mb-1">주간 수업·알바·일정 회피 기준 (일 최대 4h 이내)</div>
-          <p id="weeklyConstraints" contenteditable="true" onblur="updateMeta('weeklyConstraints', this.innerText)" class="text-[10.5px] leading-relaxed opacity-90">월 09~12, 13~18 | 화 14~17 | 수 10~12, 13~17 | 금 15~16 | 토·일 12~17 알바 (12/03 저녁 약속, 12/05 동아리 회피)</p>
+          <div id="statProgressBar" class="progress-fill h-full bg-amber-500 transition-all duration-300" style="width: 0%;"></div>
         </div>
       </div>
     </div>
@@ -561,17 +534,17 @@
       meta: {
         title: '2026-2',
         subtitle: '기말고사 공부 일정표 (12/01 ~ 12/18)',
-        doneNote1: '12/01(화): 경제성장과 경기변동 25 기출 전반부 (2.0h) 완료 (스페인어 17과 이월)',
-        doneNote2: '12/02(수): 경성변 25 기출 후반부 (2.0h) + 스페인어 13과 1/3 (0.7h) 완수 → 총 4.7h 완료',
-        weeklyConstraints: '월 09~12, 13~18 | 화 14~17 | 수 10~12, 13~17 | 금 15~16 | 토·일 12~17 알바 (12/03 저녁 약속, 12/05 동아리 회피)',
+        doneNote1: '12/01(화): 경제성장과 경기변동 25기출 전반부 (2h) 완료 (스페인어 이월)',
+        doneNote2: '12/02(수): 경성변 25기출 후반부 (2h) + 스페인어 13과 1/3 (0.7h) 완료',
+        weeklyConstraints: '월 09~12, 13~18 | 화 14~17 | 수 10~12, 13~17 | 금 15~16 | 토·일 12~17 알바 (12/03 저녁 약속, 12/05 동아리)',
         cheerMessage: '할 수 있어! 수업이랑 알바 병행하느라 고생 많아. 케로가 언제나 네 곁에서 응원할게! 아자아자!'
       },
       goals: [
-        { id: 'g1', subject: '인공지능의 이해', examDate: '12/14(월)', detail: '1~12주차 핵심 개념 + 전체 복습 및 기출 점검', hours: 10.0, done: false },
-        { id: 'g2', subject: '스페인어', examDate: '12/15(화)', detail: '13과(1/3 완료·2/3)~17과 + 문법·예문 회독 및 총복습', hours: 12.2, done: false },
-        { id: 'g3', subject: '경제성장과 경기변동', examDate: '12/16(수)', detail: '25(완료)·24·23 기출 + 오답 및 핵심 모형 요약 복습', hours: 15.0, done: false },
-        { id: 'g4', subject: '미시경제학2', examDate: '12/17(목)', detail: '6~8과 + 9과(12/13 주말 복습일) + 6~9과 총복습', hours: 11.0, done: false },
-        { id: 'g5', subject: '인문사회기초수학', examDate: '12/18(금)', detail: '1~5단원 + 기출 및 오답 최종 점검', hours: 9.0, done: false }
+        { id: 'g1', subject: '인공지능의 이해', examDate: '12/14(월) 15:00', detail: '8과(3h), 9과(2h), 10과(1.5h) + 유니브 문제', hours: 6.5, done: false },
+        { id: 'g2', subject: '스페인어', examDate: '12/15(화)', detail: '13(1/3완료)·14·15·16·17과 (각 2h)', hours: 10, done: false },
+        { id: 'g3', subject: '경제성장과 경기변동', examDate: '12/16(수)', detail: '25(완료)·20·19·18 기출 (각 4h)', hours: 16, done: false },
+        { id: 'g4', subject: '미시경제학2', examDate: '12/17(목)', detail: '6~9과 (각 2h)', hours: 8, done: false },
+        { id: 'g5', subject: '인문사회기초수학', examDate: '12/18(금)', detail: '6, 6-1, 7, 8, 9, 10과 (각 1.5h)', hours: 9, done: false }
       ],
       days: [
         {
@@ -579,11 +552,11 @@
           date: '12/01 (화)',
           type: 'past',
           badge: '완료',
-          timeSlots: '오전 진행 (12/01 실적 반영)',
+          timeSlots: '오전·저녁 진행',
           constraint: '14:00~17:00 수업',
           tasks: [
-            { id: 't01_1', text: '경제성장과 경기변동 · 25 기출 전반부 완료 (2.0h)', hours: 2.0, done: true },
-            { id: 't01_2', text: '스페인어 · 17과 이월 (컨디션 조절 및 휴식) (0h)', hours: 0, done: false }
+            { id: 't01_1', text: '경성변 25기출 전반부 (2h)', hours: 2.0, done: true },
+            { id: 't01_2', text: '스페인어 (이월)', hours: 0, done: false }
           ]
         },
         {
@@ -591,11 +564,11 @@
           date: '12/02 (수)',
           type: 'past',
           badge: '완료',
-          timeSlots: '17:30~21:30 (25 기출 1회독 완료)',
-          constraint: '10:00~12:00 / 13:00~17:00 수업 회피',
+          timeSlots: '17:30~21:30',
+          constraint: '10:00~12:00 / 13:00~17:00 수업',
           tasks: [
-            { id: 't02_1', text: '경제성장과 경기변동 · 25 기출 후반부 완료 (2.0h)', hours: 2.0, done: true },
-            { id: 't02_2', text: '스페인어 · 13과 1/3 완수 (0.7h)', hours: 0.7, done: true }
+            { id: 't02_1', text: '경성변 25기출 후반부 (2h)', hours: 2.0, done: true },
+            { id: 't02_2', text: '스페인어 13과 1/3 분량 (0.7h)', hours: 0.7, done: true }
           ]
         },
         {
@@ -604,10 +577,10 @@
           type: 'study',
           badge: '일반',
           timeSlots: '10:00~12:00 / 14:00~16:00',
-          constraint: '저녁 친구 약속 회피',
+          constraint: '18:00~24:00 친구 약속 회피',
           tasks: [
-            { id: 't03_1', text: '경제성장과 경기변동 · 24 기출 전반부 (2.0h)', hours: 2.0, done: false },
-            { id: 't03_2', text: '스페인어 · 13과 나머지 2/3 및 14과 전반 (2.0h)', hours: 2.0, done: false }
+            { id: 't03_1', text: '스페인어 13과 나머지 2/3 마무리 (1.3h)', hours: 1.3, done: false },
+            { id: 't03_2', text: '미시경제학2 기출 (2h)', hours: 2.0, done: false }
           ]
         },
         {
@@ -618,20 +591,19 @@
           timeSlots: '10:00~12:00 / 16:30~18:30',
           constraint: '15:00~16:00 수업 회피',
           tasks: [
-            { id: 't04_1', text: '경제성장과 경기변동 · 24 기출 후반부 (2.0h)', hours: 2.0, done: false },
-            { id: 't04_2', text: '스페인어 · 14과 마무리 및 15과 (2.0h)', hours: 2.0, done: false }
+            { id: 't04_1', text: '스페인어 14과 (2h)', hours: 2.0, done: false },
+            { id: 't04_2', text: '인문사회기초수학 (1.5h)', hours: 1.5, done: false }
           ]
         },
         {
           id: 'd_1205',
           date: '12/05 (토)',
-          type: 'study',
-          badge: '일반',
-          timeSlots: '09:00~10:30 (오전/틈새 시간)',
-          constraint: '알바 12~17시 & 동아리 활동',
+          type: 'rest',
+          badge: '휴식',
+          timeSlots: '완전 휴식',
+          constraint: '12:00~17:00 알바 & 밤까지 동아리 활동',
           tasks: [
-            { id: 't05_1', text: '스페인어 · 16과 핵심 정리 (1.5h)', hours: 1.5, done: false },
-            { id: 't05_2', text: '휴식 및 재충전 · 알바·동아리 일정 병행으로 무리 금지 (0h)', hours: 0, done: false }
+            { id: 't05_1', text: '12:00~17:00 알바 & 밤까지 동아리 활동 (완전 휴식)', hours: 0, done: false }
           ]
         },
         {
@@ -639,11 +611,11 @@
           date: '12/06 (일)',
           type: 'study',
           badge: '일반',
-          timeSlots: '09:00~11:00 / 18:00~20:00',
+          timeSlots: '18:00~22:00',
           constraint: '12:00~17:00 알바 회피',
           tasks: [
-            { id: 't06_1', text: '스페인어 · 17과 완강 및 복습 (2.0h)', hours: 2.0, done: false },
-            { id: 't06_2', text: '경제성장과 경기변동 · 23 기출 전반부 (2.0h)', hours: 2.0, done: false }
+            { id: 't06_1', text: '스페인어 15과 (2h)', hours: 2.0, done: false },
+            { id: 't06_2', text: '인공지능의 이해 (1.5h)', hours: 1.5, done: false }
           ]
         },
         {
@@ -651,11 +623,11 @@
           date: '12/07 (월)',
           type: 'study',
           badge: '일반',
-          timeSlots: '18:30~22:30',
-          constraint: '월요일 수업(09~12, 13~18) 회피',
+          timeSlots: '19:00~22:30',
+          constraint: '월요일 수업 회피',
           tasks: [
-            { id: 't07_1', text: '경제성장과 경기변동 · 23 기출 후반부 (2.0h)', hours: 2.0, done: false },
-            { id: 't07_2', text: '미시경제학2 · 6과 개념 및 연습문제 (2.0h)', hours: 2.0, done: false }
+            { id: 't07_1', text: '스페인어 16과 (2h)', hours: 2.0, done: false },
+            { id: 't07_2', text: '경성변 (1.5h)', hours: 1.5, done: false }
           ]
         },
         {
@@ -663,11 +635,11 @@
           date: '12/08 (화)',
           type: 'study',
           badge: '일반',
-          timeSlots: '10:00~12:00 / 18:00~20:00',
+          timeSlots: '10:00~12:30 / 18:00~20:00',
           constraint: '14:00~17:00 수업 회피',
           tasks: [
-            { id: 't08_1', text: '미시경제학2 · 7과 개념 및 연습문제 (2.0h)', hours: 2.0, done: false },
-            { id: 't08_2', text: '인문사회기초수학 · 1~2단원 기본 문제 풀이 (2.0h)', hours: 2.0, done: false }
+            { id: 't08_1', text: '스페인어 17과 완료 (2h)', hours: 2.0, done: false },
+            { id: 't08_2', text: '미시경제학2 (2h)', hours: 2.0, done: false }
           ]
         },
         {
@@ -676,10 +648,10 @@
           type: 'study',
           badge: '일반',
           timeSlots: '17:30~21:30',
-          constraint: '수요일 수업(10~12, 13~17) 회피',
+          constraint: '수요일 수업 회피',
           tasks: [
-            { id: 't09_1', text: '미시경제학2 · 8과 개념 및 연습문제 (2.0h)', hours: 2.0, done: false },
-            { id: 't09_2', text: '인문사회기초수학 · 3~4단원 문제 풀이 (2.0h)', hours: 2.0, done: false }
+            { id: 't09_1', text: '인문사회기초수학 (2h)', hours: 2.0, done: false },
+            { id: 't09_2', text: '인공지능의 이해 (2h)', hours: 2.0, done: false }
           ]
         },
         {
@@ -687,11 +659,11 @@
           date: '12/10 (목)',
           type: 'study',
           badge: '일반',
-          timeSlots: '10:00~12:00 / 14:00~16:00',
-          constraint: '전 범위 1회독 & 암기·이해 정리',
+          timeSlots: '10:00~12:00 / 14:00~16:00 / 18:00~19:00',
+          constraint: '공강 활용 분산 학습',
           tasks: [
-            { id: 't10_1', text: '인문사회기초수학 · 5단원 마무리 및 오답 체크 (2.0h)', hours: 2.0, done: false },
-            { id: 't10_2', text: '인공지능의 이해 · 1~4주차 강의안 및 핵심 요약 (2.0h)', hours: 2.0, done: false }
+            { id: 't10_1', text: '경성변 (3h)', hours: 3.0, done: false },
+            { id: 't10_2', text: '스페인어 총복습 (2h)', hours: 2.0, done: false }
           ]
         },
         {
@@ -699,11 +671,11 @@
           date: '12/11 (금)',
           type: 'study',
           badge: '일반',
-          timeSlots: '10:00~12:00 / 16:30~18:30',
+          timeSlots: '10:00~12:00 / 16:30~18:30 / 19:30~20:30',
           constraint: '15:00~16:00 수업 회피',
           tasks: [
-            { id: 't11_1', text: '인공지능의 이해 · 5~8주차 핵심 개념 정리 (2.0h)', hours: 2.0, done: false },
-            { id: 't11_2', text: '경제성장과 경기변동 · 23~25 기출 오답 및 약점 보완 (2.0h)', hours: 2.0, done: false }
+            { id: 't11_1', text: '미시경제학2 (2.5h)', hours: 2.5, done: false },
+            { id: 't11_2', text: '인문사회기초수학 (2.5h)', hours: 2.5, done: false }
           ]
         },
         {
@@ -711,11 +683,11 @@
           date: '12/12 (토)',
           type: 'study',
           badge: '일반',
-          timeSlots: '09:30~11:30 / 18:00~19:30',
+          timeSlots: '18:00~23:00 (중간 휴식 포함)',
           constraint: '12:00~17:00 알바 회피',
           tasks: [
-            { id: 't12_1', text: '인공지능의 이해 · 9~12주차 핵심 개념 마무리 (2.0h)', hours: 2.0, done: false },
-            { id: 't12_2', text: '스페인어 · 13~17과 문법·예문 1차 회독 (1.5h)', hours: 1.5, done: false }
+            { id: 't12_1', text: '인공지능의 이해 (2h)', hours: 2.0, done: false },
+            { id: 't12_2', text: '전과목 오답 체크 (2h)', hours: 2.0, done: false }
           ]
         },
         {
@@ -723,11 +695,10 @@
           date: '12/13 (일)',
           type: 'review',
           badge: '복습',
-          timeSlots: '09:30~11:30 / 18:00~20:00',
-          constraint: '12:00~17:00 알바 회피 · 주말 복습일',
+          timeSlots: '18:00~21:30',
+          constraint: '12:00~17:00 알바 회피',
           tasks: [
-            { id: 't13_1', text: '미시경제학2 · 9과 개념 및 연습문제 완강 (2.0h)', hours: 2.0, done: false },
-            { id: 't13_2', text: '인공지능의 이해 · 전체 복습 및 기출 점검 (2.0h)', hours: 2.0, done: false }
+            { id: 't13_1', text: '월·화 시험 과목 최종 점검 (3.5h)', hours: 3.5, done: false }
           ]
         },
         {
@@ -735,11 +706,11 @@
           date: '12/14 (월)',
           type: 'exam',
           badge: '시험',
-          timeSlots: '시험 시작 / 저녁 복습',
+          timeSlots: '15:00 시험 / 저녁 복습',
           constraint: '인공지능의 이해 시험일',
           tasks: [
-            { id: 't14_1', text: '인공지능의 이해 · 기말고사 응시 (0h)', hours: 0, done: false },
-            { id: 't14_2', text: '스페인어 · 13~17과 총복습 및 예상문제 (2.5h)', hours: 2.5, done: false }
+            { id: 't14_1', text: '인공지능의 이해 시험', hours: 0, done: false },
+            { id: 't14_2', text: '다음 시험 과목 복습 (2h)', hours: 2.0, done: false }
           ]
         },
         {
@@ -747,11 +718,11 @@
           date: '12/15 (화)',
           type: 'exam',
           badge: '시험',
-          timeSlots: '시험 응시 / 저녁 복습',
+          timeSlots: '시험 / 저녁 정리',
           constraint: '스페인어 시험일',
           tasks: [
-            { id: 't15_1', text: '스페인어 · 기말고사 응시 (0h)', hours: 0, done: false },
-            { id: 't15_2', text: '경제성장과 경기변동 · 기출 오답 및 핵심 모형 요약 복습 (3.0h)', hours: 3.0, done: false }
+            { id: 't15_1', text: '스페인어 시험', hours: 0, done: false },
+            { id: 't15_2', text: '경제성장과 경기변동 최종 정리 (2.5h)', hours: 2.5, done: false }
           ]
         },
         {
@@ -759,11 +730,11 @@
           date: '12/16 (수)',
           type: 'exam',
           badge: '시험',
-          timeSlots: '시험 응시 / 저녁 복습',
+          timeSlots: '시험 / 저녁 정리',
           constraint: '경제성장과 경기변동 시험일',
           tasks: [
-            { id: 't16_1', text: '경제성장과 경기변동 · 기말고사 응시 (0h)', hours: 0, done: false },
-            { id: 't16_2', text: '미시경제학2 · 6~9과 총복습 및 핵심 문제 풀이 (3.0h)', hours: 3.0, done: false }
+            { id: 't16_1', text: '경제성장과 경기변동 시험', hours: 0, done: false },
+            { id: 't16_2', text: '미시경제학2 최종 정리 (2.5h)', hours: 2.5, done: false }
           ]
         },
         {
@@ -771,11 +742,11 @@
           date: '12/17 (목)',
           type: 'exam',
           badge: '시험',
-          timeSlots: '시험 응시 / 저녁 복습',
+          timeSlots: '시험 / 저녁 정리',
           constraint: '미시경제학2 시험일',
           tasks: [
-            { id: 't17_1', text: '미시경제학2 · 기말고사 응시 (0h)', hours: 0, done: false },
-            { id: 't17_2', text: '인문사회기초수학 · 기출 및 오답 최종 점검 (3.0h)', hours: 3.0, done: false }
+            { id: 't17_1', text: '미시경제학2 시험', hours: 0, done: false },
+            { id: 't17_2', text: '인문사회기초수학 최종 정리 (3h)', hours: 3.0, done: false }
           ]
         },
         {
@@ -783,11 +754,10 @@
           date: '12/18 (금)',
           type: 'exam',
           badge: '시험',
-          timeSlots: '종강 · 마지막 시험 응시',
-          constraint: '2026-2학기 기말고사 완주!',
+          timeSlots: '09:00 시험 응시',
+          constraint: '인문사회기초수학 시험 (종강!)',
           tasks: [
-            { id: 't18_1', text: '인문사회기초수학 · 기말고사 응시 (0h)', hours: 0, done: false },
-            { id: 't18_2', text: '종강 축하 및 휴식 · 2026-2학기 기말고사 완주! (0h)', hours: 0, done: false }
+            { id: 't18_1', text: '인문사회기초수학 시험 (종강!)', hours: 0, done: false }
           ]
         }
       ]
@@ -805,7 +775,7 @@
     const urlParams = new URLSearchParams(window.location.search);
     let roomId = urlParams.get('room');
     if (!roomId) {
-      roomId = 'shared_2026_2_kero_v3';
+      roomId = 'shared_2026_2_kero';
       try {
         const nextUrl = new URL(window.location.href);
         nextUrl.searchParams.set('room', roomId);
@@ -996,10 +966,9 @@
         });
       });
 
-      const remainingHours = Math.max(0, totalScheduled - completedHours);
       const pct = totalScheduled > 0 ? Math.round((completedHours / totalScheduled) * 100) : 0;
       document.getElementById('statPercent').textContent = `${pct}%`;
-      document.getElementById('statHours').textContent = `(완료 ${completedHours.toFixed(1)}h / 잔여 ${remainingHours.toFixed(1)}h)`;
+      document.getElementById('statHours').textContent = `(${completedHours.toFixed(1)}h / ${totalScheduled.toFixed(1)}h)`;
       document.getElementById('statProgressBar').style.width = `${Math.min(100, pct)}%`;
     }
 
